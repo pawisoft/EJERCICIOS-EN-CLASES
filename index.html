@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // Variables para estadísticas
+let victoriasJugador1 = 0;
+let victoriasJugador2 = 0;
+let empates = 0;
+
+// Función para jugar una ronda
+function jugarRonda(jugador1, jugador2) {
+    console.log(`Jugador 1 eligió: ${jugador1}`);
+    console.log(`Jugador 2 eligió: ${jugador2}`);
+
+    if (jugador1 === jugador2) {
+        console.log("Resultado: ¡Empate!");
+        empates++;
+    } else if (
+        (jugador1 === "piedra" && jugador2 === "tijera") ||
+        (jugador1 === "papel" && jugador2 === "piedra") ||
+        (jugador1 === "tijera" && jugador2 === "papel")
+    ) {
+        console.log("Resultado: Jugador 1 ganador 🎉");
+        victoriasJugador1++;
+    } else {
+        console.log("Resultado: Jugador 2 ganador 🎉");
+        victoriasJugador2++;
+    }
+
+    // estadísticas
+    console.log("----- Estadísticas -----");
+    console.log(`Jugador 1: ${victoriasJugador1} victorias`);
+    console.log(`Jugador 2: ${victoriasJugador2} victorias`);
+    console.log(`Empates: ${empates}`);
+    console.log("------------------------\n");
+}
+
+// Ejemplo de uso (puedes cambiar las elecciones)
+jugarRonda("piedra", "tijera");   // Jugador 1 gana
+jugarRonda("papel", "piedra");    // Jugador 1 gana
+jugarRonda("tijera", "tijera");   // Empate
+jugarRonda("tijera", "piedra");   // Jugador 2 gana
+
+    </script>
+</body>
+</html>
